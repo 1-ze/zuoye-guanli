@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>课程作业提交管理小工具 - Edge 兼容版</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Microsoft Edge Compatible Version</p>
+          <h1>课程作业提交管理小工具</h1>
+          <p class="summary">这是自用的 Edge 兼容版页面，功能与作业页面一致，但脚本写法更保守。</p>
+        </div>
+        <div class="status-card">
+          <span id="totalCount">0</span>
+          <small>项作业</small>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>添加课程作业</h2>
+        <form id="assignmentForm" class="assignment-form">
+          <label>
+            课程名称
+            <input id="courseName" type="text" placeholder="例如：软件工程" required />
+          </label>
+          <label>
+            作业标题
+            <input id="assignmentTitle" type="text" placeholder="例如：实验报告 1" required />
+          </label>
+          <label>
+            截止日期
+            <input id="deadline" type="date" required />
+          </label>
+          <label>
+            优先级
+            <select id="priority">
+              <option value="normal">普通</option>
+              <option value="high">重要</option>
+            </select>
+          </label>
+          <button type="submit">添加作业</button>
+        </form>
+        <p id="formError" class="form-error" aria-live="polite"></p>
+      </section>
+
+      <section class="toolbar" aria-label="筛选和排序">
+        <label>
+          按课程筛选
+          <select id="courseFilter">
+            <option value="all">全部课程</option>
+          </select>
+        </label>
+        <label>
+          按状态筛选
+          <select id="statusFilter">
+            <option value="all">全部状态</option>
+            <option value="todo">未完成</option>
+            <option value="done">已完成</option>
+          </select>
+        </label>
+        <label>
+          排序方式
+          <select id="sortMode">
+            <option value="deadlineAsc">截止日期从近到远</option>
+            <option value="deadlineDesc">截止日期从远到近</option>
+            <option value="createdDesc">最新添加优先</option>
+          </select>
+        </label>
+        <button id="clearFilters" type="button" class="ghost-button">清除筛选</button>
+      </section>
+
+      <section class="panel">
+        <div class="list-header">
+          <h2>作业列表</h2>
+          <p id="visibleCount">当前显示 0 项</p>
+        </div>
+        <div id="assignmentList" class="assignment-list"></div>
+        <p id="emptyState" class="empty-state">暂无作业。请先添加一条课程作业。</p>
+      </section>
+    </main>
+
+    <script src="./edge-script.js"></script>
+  </body>
+</html>
